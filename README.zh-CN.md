@@ -1,37 +1,16 @@
-<div align="center">
-
 # Cortex
 
-**基于 [hello-agents](https://github.com/jjyaoao/HelloAgents) 框架的多智能体个人知识管理与研究助手** ——
-把散落的本地文档变成可检索、可问答、可引用的私有知识库，
-再由五个角色的智能体协作产出**每条引用都可核验**的研究报告，全程经 FastAPI + SSE 流式输出。
+[English](README.md) · **简体中文** · [![CI](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml)
 
-RAG 知识库 · 四类长期记忆 · GSSC 上下文工程 · 可核验引用的研究报告 · 三层评测
+Cortex 用 [Hello-Agents](https://github.com/jjyaoao/HelloAgents) 和 FastAPI 构建本地文档检索与研究助手。五个角色协作撰写报告，并按文档片段 ID 检查引用。
 
-[![CI](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
+## 引用失效时会发生什么？
 
-[核心特性](#核心特性) · [架构总览](#架构总览) · [快速开始](#快速开始) · [评测结果](#评测结果) · [项目结构](#项目结构) · [已知限制](#已知限制与路线图)
+[失败样例](docs/examples/sample-research-report.md) 记录了一次混合检索研究。五处引用都返回了 `NOT_FOUND`。报告保留了这些标记并下调置信度。恢复知识库索引后，需要重新检查原文能否支持每条结论。
 
-[English](README.md) · 简体中文
+[评测报告](docs/examples/sample-eval-report.md) · [架构总览](#架构总览) · [快速开始](#快速开始)
 
-</div>
-
----
-
-## 为什么需要
-
-个人知识散落在各处的 PDF、课程笔记和幻灯片里。今天要向它们提问，要么靠关键词检索——换个说法就全部漏掉；
-要么靠聊天机器人——回答流畅，引用的文献却根本不存在。两者都给不出一个值得复用的答案。
-
-Cortex 在 [Hello-Agents](https://github.com/jjyaoao/HelloAgents) 框架
-（Datawhale《从零开始构建智能体》配套框架，v1.0.0）之上同时应对这两条失败路径，**对框架源码零改动**：
-文档被摄取为可检索、可引用的私有知识库；五个角色的智能体沿固定研究流水线协作；
-报告中每条引用在交付前都经蕴含核验工具逐条检查。全程经 FastAPI + SSE 流式输出。
-
-四条设计原则贯穿整个系统：
+## 设计原则
 
 | 原则 | 含义 |
 |---|---|

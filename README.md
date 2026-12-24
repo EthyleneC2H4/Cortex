@@ -1,40 +1,16 @@
-<div align="center">
-
 # Cortex
 
-**Multi-agent personal knowledge management & research assistant built on [hello-agents](https://github.com/jjyaoao/HelloAgents)** —
-turn scattered local documents into a private knowledge base you can search, question and cite,
-then have five role-specialized agents collaborate on research reports where **every citation is verifiable**, streamed end-to-end via FastAPI + SSE.
+**English** · [简体中文](README.zh-CN.md) · [![CI](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml)
 
-RAG knowledge base · Four-type long-term memory · GSSC context engineering · Verifiable citations · Three-tier evaluation
+Cortex searches local documents and drafts research reports with five specialized agents. Built on [Hello-Agents](https://github.com/jjyaoao/HelloAgents) and FastAPI, it checks citations against indexed document chunks.
 
-[![CI](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml/badge.svg)](https://github.com/EthyleneC2H4/Cortex/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%2B-blue)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
+## What if a source is missing?
 
-[Features](#features) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Evaluation](#evaluation-results) · [Project Layout](#project-layout) · [Known Limitations](#known-limitations--roadmap)
+The [failed verification example](docs/examples/sample-research-report.md) records a report on hybrid retrieval. All five citation checks returned `NOT_FOUND`. The report marks the gaps and lowers confidence. After rebuilding the index, each claim still needs to be checked against its source.
 
-English · [简体中文](README.zh-CN.md)
+[Evaluation report](docs/examples/sample-eval-report.md) · [Architecture](#architecture) · [Quick start](#quick-start)
 
-</div>
-
----
-
-## Why
-
-Personal knowledge lives in scattered PDFs, course notes and slides. Querying it today means
-either keyword search that misses every paraphrase, or a chatbot that answers fluently and cites
-sources that don't exist. Neither gives you an answer you can trust enough to reuse.
-
-Cortex attacks both failure modes on top of the
-[Hello-Agents](https://github.com/jjyaoao/HelloAgents) framework (Datawhale's
-《从零开始构建智能体》 companion framework, v1.0.0), **with zero framework-source changes**:
-documents are ingested into a retrievable, quotable private knowledge base; five role-specialized
-agents collaborate through a fixed research pipeline; and every citation in the resulting report
-is checked by an entailment verifier before it reaches you. Everything streams over FastAPI + SSE.
-
-Four design principles run through the whole system:
+## Design principles
 
 | Principle | What it means |
 |---|---|
