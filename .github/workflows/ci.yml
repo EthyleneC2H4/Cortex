@@ -3,12 +3,26 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - 'cortex-app/**'
+      - '!cortex-app/*.md'
+      - '!cortex-app/frontend/*.md'
+      - '.github/workflows/ci.yml'
   pull_request:
+    paths:
+      - 'cortex-app/**'
+      - '!cortex-app/*.md'
+      - '!cortex-app/frontend/*.md'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 # 同分支新推送自动取消在途运行，省免费档额度
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 jobs:
   offline-tests:
